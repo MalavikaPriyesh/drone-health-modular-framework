@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drone Health Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Drone Health Dashboard</h1>
+        <p id="connectionText">Connecting to ROS dashboard bridge...</p>
+      </div>
+      <div id="updatedAt" class="timestamp">--</div>
+    </header>
+
+    <section class="status-grid">
+      <article id="supervisorCard" class="status-card yellow">
+        <span class="eyebrow">System</span>
+        <h2 id="supervisorMode">NO DATA</h2>
+        <p id="supervisorReason">Waiting</p>
+        <p id="supervisorMessage" class="message">waiting for supervisor status</p>
+      </article>
+
+      <article id="safetyCard" class="status-card yellow">
+        <span class="eyebrow">Safety</span>
+        <h2 id="safetyState">NO DATA</h2>
+        <p id="safetyReason">Waiting</p>
+      </article>
+
+      <article id="commandCard" class="status-card yellow">
+        <span class="eyebrow">Command</span>
+        <h2 id="commandAllowed">BLOCKED</h2>
+        <p>Normal command permission</p>
+      </article>
+    </section>
+
+    <section class="management-grid">
+      <section class="status-card compact-card" id="managementCard">
+        <h3>Management</h3>
+        <div class="status-row">
+          <span>Mission</span>
+          <strong id="missionActiveText">false</strong>
+        </div>
+        <div class="status-row">
+          <span>Maintenance</span>
+          <strong id="maintenanceModeText">false</strong>
+        </div>
+        <div class="status-row">
+          <span>Reason</span>
+          <strong id="managementReasonText">NONE</strong>
+        </div>
+        <p id="managementMessage">No management data</p>
+      </section>
+
+      <section class="status-card compact-card" id="inactiveCard">
+        <h3>Planned Inactive</h3>
+        <div id="inactiveList" class="inactive-list">
+          <p>No planned inactive modules</p>
+        </div>
+      </section>
+
+      <section class="status-card compact-card" id="moduleRegistryCard">
+        <h3>Known Modules</h3>
+        <div id="knownModulesList" class="module-list">
+          <p>No registered modules</p>
+        </div>
+      </section>
+
+      <section class="status-card compact-card" id="rejectedCard">
+        <h3>Rejected Registrations</h3>
+        <div id="rejectedList" class="inactive-list">
+          <p>No rejected registrations</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel network-panel">
+      <div class="panel-heading">
+        <h2>Network Details</h2>
+        <span id="networkStatusText">NO_DATA</span>
+      </div>
+
+      <div class="network-tabs" role="tablist" aria-label="Network details">
+        <button class="network-tab active" type="button" data-network-tab="overall">Overall</button>
+        <button class="network-tab" type="button" data-network-tab="wifi">Wi-Fi</button>
+        <button class="network-tab" type="button" data-network-tab="lte">LTE / Huawei</button>
+        <button class="network-tab" type="button" data-network-tab="at">Serial AT</button>
+      </div>
+
+      <div class="network-tab-panels">
+        <section class="network-tab-panel active" data-network-panel="overall">
+          <div class="status-row">
+            <span>Status</span>
+            <strong id="networkStatus">NO_DATA</strong>
+          </div>
+          <div class="status-row">
+            <span>Reason</span>
+            <strong id="networkReason">NO_DATA</strong>
+          </div>
+        </section>
+
+        <section class="network-tab-panel" data-network-panel="wifi">
+          <div class="status-row">
+            <span>State</span>
+            <strong id="wifiState">NO_DATA</strong>
+          </div>
+          <div class="status-row">
+            <span>SSID</span>
+            <strong id="wifiSsid">--</strong>
+          </div>
+          <div class="status-row">
+            <span>Available</span>
+            <strong id="wifiAvailableSsids">--</strong>
+          </div>
+          <div class="status-row">
+            <span>Signal</span>
+            <strong id="wifiSignalBars">--</strong>
+          </div>
+          <div class="status-row">
+            <span>Speed</span>
+            <strong id="wifiSpeed">--</strong>
+          </div>
+        </section>
+
+        <section class="network-tab-panel" data-network-panel="lte">
+          <div class="status-row">
+            <span>Source</span>
+            <strong>Huawei HTTP</strong>
+          </div>
+          <div class="status-row">
+            <span>State</span>
+            <strong id="lteState">NO_DATA</strong>
+          </div>
+          <div class="status-row">
+            <span>AT+COPS?</span>
+            <strong id="lteOperator">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^SYSINFOEX</span>
+            <strong id="lteRat">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT+CSQ</span>
+            <strong id="lteRssi">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^HCSQ? RSRP</span>
+            <strong id="lteRsrp">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^HCSQ? RSRQ</span>
+            <strong id="lteRsrq">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^HCSQ? SINR</span>
+            <strong id="lteSinr">--</strong>
+          </div>
+        </section>
+
+        <section class="network-tab-panel" data-network-panel="at">
+          <div class="status-row">
+            <span>AT</span>
+            <strong id="atSummary">--</strong>
+          </div>
+          <div class="status-row">
+            <span>Source</span>
+            <strong>Mock Serial AT</strong>
+          </div>
+          <div class="status-row">
+            <span>State</span>
+            <strong id="atModemState">NO_DATA</strong>
+          </div>
+          <div class="status-row">
+            <span>AT+COPS?</span>
+            <strong id="atModemOperator">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^SYSINFOEX</span>
+            <strong id="atModemRat">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT+CSQ</span>
+            <strong id="atModemRssi">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^HCSQ? RSRP</span>
+            <strong id="atModemRsrp">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^HCSQ? RSRQ</span>
+            <strong id="atModemRsrq">--</strong>
+          </div>
+          <div class="status-row">
+            <span>AT^HCSQ? SINR</span>
+            <strong id="atModemSinr">--</strong>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="metrics-grid" id="metricsGrid"></section>
+
+    <section class="content-grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Node Health</h2>
+          <span>green / yellow / red</span>
+        </div>
+        <div id="healthGrid" class="health-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

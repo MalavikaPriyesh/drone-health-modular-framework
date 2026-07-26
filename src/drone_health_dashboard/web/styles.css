@@ -1,0 +1,567 @@
+:root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #17202a;
+    --muted: #667085;
+    --line: #d7dde5;
+
+    --green: #1f8a4c;
+    --green-bg: #e7f6ed;
+    --yellow: #a86f00;
+    --yellow-bg: #fff4d6;
+    --red: #b42318;
+    --red-bg: #ffe4e2;
+    --gray-bg: #eef1f5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .shell {
+    width: min(1520px, calc(100% - 16px));
+    margin: 0 auto;
+    padding: 12px 0 18px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 750;
+  }
+
+  .topbar p,
+  .timestamp {
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .timestamp {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .status-card,
+  .metric-card,
+  .panel,
+  .health-tile,
+  .event-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .status-card {
+    padding: 16px;
+    border-left-width: 8px;
+    min-height: 142px;
+  }
+
+  .status-card h2 {
+    font-size: 30px;
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+
+  .eyebrow {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .message {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .green {
+    border-left-color: var(--green);
+    background: linear-gradient(90deg, var(--green-bg), var(--surface) 42%);
+  }
+
+  .yellow {
+    border-left-color: var(--yellow);
+    background: linear-gradient(90deg, var(--yellow-bg), var(--surface) 42%);
+  }
+
+  .red {
+    border-left-color: var(--red);
+    background: linear-gradient(90deg, var(--red-bg), var(--surface) 42%);
+  }
+
+  .gray {
+    border-left-color: #98a2b3;
+    background: var(--gray-bg);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .metric-card {
+    padding: 14px;
+  }
+
+  .metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .metric-value {
+    font-size: 25px;
+    font-weight: 750;
+    margin-top: 4px;
+  }
+
+  .metric-unit {
+    color: var(--muted);
+    font-size: 14px;
+    margin-left: 4px;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+    gap: 12px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+
+  .panel-heading h2 {
+    font-size: 18px;
+  }
+
+  .panel-heading span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .health-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .health-tile {
+    padding: 12px;
+    border-left-width: 6px;
+  }
+
+  .health-title {
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+
+  .health-meta {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .health-status {
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+
+  .event-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .event-row {
+    padding: 8px;
+    border-left-width: 6px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .event-time {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .status-grid,
+    .metrics-grid,
+    .content-grid,
+    .health-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .topbar {
+      flex-direction: column;
+    }
+
+    .status-card h2 {
+      font-size: 24px;
+    }
+  }
+
+
+
+#managementCard,
+#inactiveCard {
+  margin-bottom: 12px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.status-row span {
+  color: var(--muted);
+}
+
+#managementMessage {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.inactive-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.inactive-item {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 6px;
+  background: #f4f6f8;
+  color: #344054;
+}
+
+.inactive-item span {
+  overflow-wrap: anywhere;
+}
+
+.inactive-item em {
+  font-style: normal;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .inactive-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Compact operator layout */
+.status-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.status-card {
+  padding: 7px 10px;
+  min-height: 70px;
+  border-left-width: 6px;
+}
+
+.status-card h2 {
+  font-size: 18px;
+  margin: 3px 0;
+}
+
+.status-card h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.eyebrow {
+  font-size: 11px;
+}
+
+.message,
+.status-card p {
+  font-size: 12px;
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(210px, 0.9fr) minmax(360px, 1.45fr) minmax(240px, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.network-panel {
+  margin-bottom: 8px;
+}
+
+.network-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+
+.network-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: #344054;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.network-tab.active {
+  background: var(--surface);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.network-tab-panel {
+  display: none;
+  min-height: 88px;
+}
+
+.network-tab-panel.active {
+  display: block;
+}
+
+#networkReason,
+#atSummary,
+#wifiSsid,
+#wifiAvailableSsids {
+  overflow-wrap: anywhere;
+}
+
+#atSummary {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#wifiSignalBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 18px;
+}
+
+.signal-bar {
+  display: inline-block;
+  width: 6px;
+  border-radius: 2px 2px 0 0;
+  background: #d0d5dd;
+}
+
+.signal-bar:nth-child(1) {
+  height: 5px;
+}
+
+.signal-bar:nth-child(2) {
+  height: 8px;
+}
+
+.signal-bar:nth-child(3) {
+  height: 12px;
+}
+
+.signal-bar:nth-child(4) {
+  height: 16px;
+}
+
+.signal-bar.active {
+  background: var(--green);
+}
+
+.compact-card {
+  min-height: 0;
+}
+
+.status-row {
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+#managementMessage {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.inactive-list {
+  gap: 5px;
+  margin-top: 4px;
+  max-height: 118px;
+  overflow: auto;
+}
+
+.inactive-item {
+  grid-template-columns: minmax(0, 1fr) minmax(70px, auto);
+  gap: 6px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+.metrics-grid {
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.metric-card {
+  padding: 7px 9px;
+}
+
+.metric-label {
+  font-size: 12px;
+}
+
+.metric-value {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.content-grid {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.panel {
+  padding: 8px;
+}
+
+.panel-heading {
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+}
+
+.panel-heading h2 {
+  font-size: 16px;
+}
+
+.health-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 7px;
+}
+
+.health-tile {
+  padding: 7px;
+  border-left-width: 5px;
+}
+
+.health-title {
+  font-size: 12px;
+}
+
+.health-meta {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.health-status {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+@media (max-width: 760px) {
+  .status-grid,
+  .management-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+#moduleRegistryCard {
+  margin-bottom: 12px;
+}
+
+.module-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
+  max-height: 118px;
+  overflow: auto;
+}
+
+.module-pill {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #f4f6f8;
+  font-size: 12px;
+}
+
+.module-pill span {
+  overflow-wrap: anywhere;
+}
+
+.module-pill {
+  background: var(--green-bg);
+  border: 1px solid #b9e4c8;
+  line-height: 1.15;
+}
+
+.stale-text {
+  color: var(--red);
+  font-weight: 800;
+}
+

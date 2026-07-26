@@ -1,0 +1,14 @@
+/at_hilink_adapter_node
+/at_modem_monitor_node
+/dashboard_bridge_node
+/health_monitor_node
+/lidar_obstacle_processor_node
+/lte_monitor_node
+/management_node
+/network_fusion_node
+/safety_fusion_node
+/simulated_camera_node
+/simulated_flow_sensor_node
+/simulated_lidar_driver_node
+/supervisor_node
+/wifi_monitor_node
